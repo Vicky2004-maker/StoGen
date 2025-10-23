@@ -1,0 +1,321 @@
+/* --- General Body and Root Styles --- */
+:root {
+    --bg-dark: #121212;
+    --surface-1: #1E1E1E;
+    --surface-2: #2A2A2A;
+    --primary: #BB86FC;
+    --primary-variant: #3700B3;
+    --secondary: #03DAC6;
+    --text-primary: #E1E1E1;
+    --text-secondary: #B3B3B3;
+    --user-bubble: #3700B3;
+    --bot-bubble: #2A2A2A;
+    --success: #03DAC6;
+    --error: #CF6679;
+    --font-family: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+}
+
+
+.main-container {
+    display: flex;
+    width: 100%;
+    max-width: 1400px;
+    height: 95vh;
+    max-height: 1000px;
+    background-color: var(--surface-1);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.chat-window {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #333;
+}
+
+.status-dashboard {
+    flex-basis: 350px;
+    flex-shrink: 0;
+    background-color: #181818;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-content {
+    padding: 24px;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #333;
+    background: var(--surface-2);
+}
+
+.chat-header .logo svg {
+    filter: drop-shadow(0 0 5px #FFC107);
+}
+
+.header-text {
+    margin-left: 16px;
+}
+
+.header-text h1 {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.header-text p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.chat-messages {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.message-bubble {
+    max-width: 75%;
+    padding: 12px 18px;
+    border-radius: 18px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.user-message {
+    background-color: var(--primary);
+    color: #000;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.bot-message {
+    background-color: var(--surface-2);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.bot-message .prompt-text {
+    opacity: 0.7;
+}
+
+.bot-message .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1.2em;
+    background-color: var(--secondary);
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.chat-input-area {
+    padding: 20px;
+    border-top: 1px solid #333;
+}
+
+.message-form {
+    display: flex;
+    align-items: center;
+    background-color: var(--surface-2);
+    border-radius: 99px;
+    padding: 5px;
+    gap: 5px;
+}
+
+#message-input {
+    flex-grow: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    padding: 10px 15px;
+    font-size: 1rem;
+    outline: none;
+}
+
+.icon-button {
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    flex-shrink: 0;
+}
+
+.icon-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+#send-button {
+    background-color: var(--primary);
+}
+#send-button svg {
+    color: #000;
+}
+#send-button:hover {
+    background-color: var(--secondary);
+}
+#send-button:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+}
+
+#random-starter-btn {
+    background-color: var(--surface-2);
+    border: 1px solid #444;
+}
+#random-starter-btn svg {
+    stroke: var(--text-secondary);
+}
+#random-starter-btn:hover {
+    background-color: #333;
+}
+#random-starter-btn:disabled {
+    background-color: #222;
+    cursor: not-allowed;
+}
+
+.status-dashboard h2 {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.status-indicator {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background-color: #444;
+    color: #ccc;
+}
+
+.status-indicator.loaded {
+    background-color: rgba(3, 218, 198, 0.2);
+    color: var(--success);
+}
+
+.status-indicator.error {
+    background-color: rgba(207, 102, 121, 0.2);
+    color: var(--error);
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid #333;
+    margin: 25px 0;
+}
+
+.param-slider {
+    margin-bottom: 25px;
+}
+
+.param-slider label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.param-slider input[type="range"] {
+    -webkit-appearance: none;
+    flex-grow: 1;
+    height: 4px;
+    background: var(--surface-2);
+    border-radius: 2px;
+    outline: none;
+}
+
+.param-slider input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--primary);
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.param-slider input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: var(--primary);
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.param-slider span {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    min-width: 35px;
+    text-align: right;
+}
+
+.dashboard-footer {
+    padding: 20px;
+    text-align: right;
+    border-top: 1px solid #333;
+}
+
+.about-link {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.about-link:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+

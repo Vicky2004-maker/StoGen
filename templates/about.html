@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Bi-LSTM Story Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .about-page-body {
+            padding: 20px;
+        }
+        .about-container {
+            display: flex;
+            gap: 40px;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+            background-color: var(--surface-1);
+            border-radius: 12px;
+            height: auto;
+        }
+        .about-content {
+            flex: 1.2;
+        }
+        .model-architectures {
+            flex: 1;
+            background-color: var(--surface-2);
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        .about-container h1 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+        }
+        .about-container h2 {
+            color: var(--secondary);
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .model-architectures h2 {
+            margin-top: 0;
+            font-size: 1.2rem;
+        }
+        .about-container p, .about-container li {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+        .about-container ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        .about-container pre {
+            background-color: var(--bg-dark);
+            padding: 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: var(--text-secondary);
+            white-space: pre-wrap;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .home-link {
+            display: inline-block;
+            margin-top: 40px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .home-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="about-page-body">
+    <div class="about-container">
+        <div class="about-content">
+            <h1>About the Story Generator</h1>
+            <p>This application is a demonstration of a custom text generation model built using a Bidirectional Long Short-Term Memory (Bi-LSTM) network. The model was trained on a corpus of classic literature from Project Gutenberg to learn the style, grammar, and vocabulary of 19th and early 20th-century authors.</p>
+
+            <h2>The Model Pipeline</h2>
+            <p>The core of this project is a two-stage training process designed to create a high-quality text generator:</p>
+            <ul>
+                <li><strong>Stage 1: Word Embedding Model:</strong> A preliminary Bi-LSTM model is trained on the full text corpus. Its sole purpose is to learn meaningful numerical representations (word embeddings) for every word in the vocabulary.</li>
+                <li><strong>Stage 2: Text Generation Model:</strong> A second, deeper Bi-LSTM model is created for the final text generation. This model's embedding layer is initialized with the pre-trained embeddings from Stage 1 and is "frozen," forcing the model to focus on learning the higher-level patterns of sentence structure and narrative flow.</li>
+            </ul>
+            <p>This transfer learning approach leads to more coherent and stylistically accurate text generation.</p>
+
+            <h2>Technology Stack</h2>
+            <ul>
+                <li><strong>Backend:</strong> Python with the Flask web framework.</li>
+                <li><strong>Machine Learning:</strong> TensorFlow and Keras for building and training the Bi-LSTM models.</li>
+                <li><strong>Frontend:</strong> Standard HTML, CSS, and JavaScript, with a streaming fetch API to create the real-time "typing" effect.</li>
+            </ul>
+
+            <a href="/" class="home-link">&larr; Back to the Generator</a>
+        </div>
+        <div class="model-architectures">
+            <h2>Model Architectures</h2>
+
+            <h3>Embedding Model</h3>
+            <pre id="embedding-arch">Loading summary...</pre>
+
+            <h3>Generator Model</h3>
+            <pre id="generator-arch">Loading summary...</pre>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            fetch('/model_info')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('embedding-arch').textContent = data.embedding_summary;
+                    document.getElementById('generator-arch').textContent = data.generator_summary;
+                    window.scrollTo(0, 0);
+                })
+                .catch(error => {
+                    console.error('Error fetching model info:', error);
+                    document.getElementById('embedding-arch').textContent = 'Could not load model summary.';
+                    document.getElementById('generator-arch').textContent = 'Could not load model summary.';
+                });
+        });
+    </script>
+</body>
+</html>
+

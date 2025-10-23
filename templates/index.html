@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bi-LSTM Story Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <main class="chat-window">
+            <header class="chat-header">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" fill="#FFC107"></path><path d="M16.5 12c0-1.93-1.57-3.5-3.5-3.5S9.5 10.07 9.5 12c0 1.93 1.57 3.5 3.5 3.5s3.5-1.57 3.5-3.5zm-5.25 0c0-1.03.84-1.75 1.75-1.75s1.75.72 1.75 1.75-.84 1.75-1.75 1.75-1.75-.72-1.75-1.75zM8 17.5c.01-1.3 2.01-2.5 4-2.5s3.99 1.2 4 2.5v.5H8v-.5z" fill="#FFC107"></path></svg>
+                </div>
+                <div class="header-text">
+                    <h1>StoGen</h1>
+                    <p>A Bi-LSTM Story Generator.</p>
+                </div>
+            </header>
+            <div class="chat-messages" id="chat-messages">
+            </div>
+            <footer class="chat-input-area">
+                <form id="message-form" class="message-form">
+                    <input type="text" id="message-input" placeholder="Start writing a story..." autocomplete="off">
+                    <button type="button" id="random-starter-btn" class="icon-button" title="Get a random story starter">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19z M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg>
+                    </button>
+                    <button type="submit" id="send-button" class="icon-button" title="Send message">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </form>
+            </footer>
+        </main>
+
+        <aside class="status-dashboard">
+            <div class="dashboard-content">
+                <h2>System Status</h2>
+                <div class="status-item">
+                    <span>Generator Model</span>
+                    <span class="status-indicator" id="model-status">Pending...</span>
+                </div>
+                <div class="status-item">
+                    <span>Tokenizer</span>
+                    <span class="status-indicator" id="tokenizer-status">Pending...</span>
+                </div>
+                <div class="status-item">
+                    <span>Device</span>
+                    <span class="status-indicator" id="device-status">Pending...</span>
+                </div>
+
+                <hr class="divider">
+
+                <h2>Generation Settings</h2>
+                <div class="param-slider">
+                    <label for="temperature-slider">Creativity (Temperature)</label>
+                    <div class="slider-container">
+                        <input type="range" id="temperature-slider" min="0.1" max="1.5" step="0.05" value="0.7">
+                        <span id="temperature-value">0.7</span>
+                    </div>
+                </div>
+                <div class="param-slider">
+                    <label for="words-slider">Max Words to Generate</label>
+                    <div class="slider-container">
+                        <input type="range" id="words-slider" min="50" max="500" step="10" value="200">
+                        <span id="words-value">200</span>
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-footer">
+                <a href="/about" class="about-link">About this Project</a>
+            </div>
+        </aside>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
+

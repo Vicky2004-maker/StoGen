@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StoGen Project README</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Monokai Pro Theme & Layout Styles */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #2C292D; /* Monokai BG */
+            color: #FCFCFA; /* Monokai Text */
+        }
+
+        /* Typography */
+        .prose h1, .prose h2, .prose h3, .prose h4 {
+            color: #A6E22E; /* Monokai Green */
+            font-weight: 700;
+        }
+        .prose h1 {
+            border-color: #75715E; /* Monokai Grey */
+        }
+        .prose h2 {
+            border-color: #F92672; /* Monokai Pink */
+        }
+        .prose p, .prose li {
+            color: #FCFCFA; /* Monokai Text */
+        }
+        .prose strong {
+            color: #F92672; /* Monokai Pink */
+        }
+        .prose a {
+            color: #66D9EF; /* Monokai Cyan */
+            text-decoration: none;
+        }
+        .prose a:hover {
+            color: #8EFFFF; /* Lighter Cyan */
+            text-decoration: underline;
+        }
+
+        /* Code Blocks */
+        .prose pre {
+            background-color: #232124; /* Darker Monokai BG */
+            color: #FCFCFA;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            border: 1px solid #3E3B3F;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+        .prose code {
+            color: #E6DB74; /* Monokai Yellow */
+            font-weight: 600;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+        .prose code::before, .prose code::after {
+            content: "`";
+            color: #E6DB74; /* Monokai Yellow */
+        }
+        .prose pre code {
+            color: inherit;
+            font-weight: inherit;
+        }
+        .prose pre code::before, .prose pre code::after {
+            content: "";
+        }
+
+        /* Indentation & Lists */
+        .prose h3,
+        .prose section > ul,
+        .prose section > ol {
+            margin-left: 1.5rem; /* Indent subheadings and main lists */
+        }
+        .prose ul, .prose ol {
+            list-style-position: outside;
+        }
+        .prose ul {
+            list-style-type: disc;
+        }
+        .prose ol {
+            list-style-type: decimal;
+        }
+        .prose ul > li > ul {
+            list-style-type: circle;
+            margin-left: 1rem; /* Indent sub-lists */
+        }
+        .prose ol > li > ol {
+            list-style-type: lower-alpha;
+            margin-left: 1rem; /* Indent sub-lists */
+        }
+
+        /* Table of Contents Specifics */
+        .toc-sublist {
+            margin-left: 1.5rem; /* Specific indent for ToC sublist */
+            list-style-type: circle !important; /* Use circle for sub-bullets */
+        }
+        .prose .toc-sublist li a {
+            color: #FD971F; /* Monokai Orange for sub-links */
+        }
+        .prose .toc-sublist li a:hover {
+            color: #FFC06B; /* Lighter Orange */
+        }
+
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Updated font to Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto max-w-4xl px-4 py-12">
+        <article class="prose prose-invert max-w-none">
+
+            <div class="text-center mb-12 border-b pb-8">
+                <h1 class="text-5xl font-bold mb-2 !mt-0">
+                    StoGen: A Bi-LSTM Story Generator
+                </h1>
+                <p class="text-xl" style="color: #E6DB74;">
+                    A comprehensive technical breakdown of the full-stack web application.
+                </p>
+            </div>
+
+            <nav class="p-6 rounded-lg shadow-lg mb-12 border" style="background-color: #3E3B3F; border-color: #75715E;">
+                <h2 class="text-2xl font-semibold mb-4 !mt-0">Table of Contents</h2>
+                <ul class="list-none !pl-0 space-y-2">
+                    <li><a href="#overview">1. Project Overview</a></li>
+                    <li><a href="#demo">2. Application Interface & Features</a></li>
+                    <li><a href="#quick-start">3. Quick Start (How to Run)</a></li>
+                    <li><a href="#project-structure">4. Project Structure</a></li>
+                    <li><a href="#backend">5. Core Backend: Flask & ML (Detailed)</a>
+                        <ul class="list-none !pl-0 space-y-1 toc-sublist">
+                            <li><a href="#main-py">5.1. <code>main.py</code>: The Web Server</a></li>
+                            <li><a href="#model-loader-py">5.2. <code>model_loader.py</code>: The Model Singleton</a></li>
+                            <li><a href="#generator-py">5.3. <code>generator.py</code>: The Text Generation Engine</a></li>
+                            <li><a href="#config-py">5.4. <code>config.py</code>: The Configuration</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#frontend">6. Core Frontend: HTML & JS (Detailed)</a>
+                        <ul class="list-none !pl-0 space-y-1 toc-sublist">
+                            <li><a href="#index-html">6.1. <code>index.html</code>: The Main UI</a></li>
+                            <li><a href="#script-js">6.2. <code>script.js</code>: The Client-Side Logic</a></li>
+                            <li><a href="#about-html">6.3. <code>about.html</code>: The Project Deep-Dive</a></li>
+                            <li><a href="#style-css">6.4. <code>style.css</code>: The Theming</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <section id="overview" class="mb-12">
+                <h2 class="!text-3xl border-b pb-2">1. Project Overview</h2>
+                <p>
+                    <strong>StoGen</strong> is a full-stack web application that allows users to generate creative text in real-time. It is powered by a custom-trained Bidirectional Long Short-Term Memory (Bi-LSTM) network, which learned to write in a classic literary style from a corpus of Project Gutenberg texts.
+                </p>
+                <p>
+                    The application features a streaming chat interface where a user provides a prompt, and the server streams the generated text back one word at a time, creating a "live typing" effect. The entire system is built with a Python/Flask backend and a vanilla HTML, CSS, and JavaScript frontend.
+                </p>
+                <h3 class="!text-2xl mt-8">Core Technology Stack</h3>
+                <ul>
+                    <li><strong>Backend:</strong> Flask (Python)</li>
+                    <li><strong>Machine Learning:</strong> TensorFlow, Keras</li>
+                    <li><strong>Model Hosting:</strong> Kaggle Hub</li>
+                    <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript (ES6+)</li>
+                </ul>
+            </section>
+
+            <section id="demo" class="mb-12">
+                <h2 class="!text-3xl border-b pb-2">2. Application Interface & Features</h2>
+                <p>The main interface (<code>index.html</code>) is split into two primary components: the Chat Window and the System Dashboard.</p>
+
+                <h3 class="!text-2xl mt-8">A. The Chat Window</h3>
+                <p>This is the main interaction area for the user.</p>
+                <ul>
+                    <li><strong>Chat Header:</strong> Displays the project title ("StoGen") and a subtitle.</li>
+                    <li><strong>Message Area:</strong> This panel displays the conversation. User messages appear on the right in a primary color, and the bot's generated responses appear on the left.</li>
+                    <li><strong>Input Form:</strong> A sleek, rounded input form at the bottom containing:
+                        <ul>
+                            <li><strong>Text Input:</strong> Where the user types their story prompt (e.g., "The old house stood on a hill...").</li>
+                            <li><strong>Random Starter Button:</strong> (Icon: concentric circles) Fetches a random, pre-defined story starter from the backend (<code>/get_starter</code>) to help with writer's block.</li>
+                            <li><strong>Send Button:</strong> (Icon: paper plane) Submits the prompt to the backend to begin generation.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3 class="!text-2xl mt-8">B. The System Dashboard</h3>
+                <p>This sidebar provides real-time status updates on the backend and allows the user to control the generation parameters.</p>
+                <ul>
+                    <li><strong>System Status:</strong>
+                        <ul>
+                            <li><strong>Generator Model:</strong> Shows <code>Pending...</code>, then <code>Loaded</code> or <code>Error</code>.</li>
+                            <li><strong>Tokenizer:</strong> Shows <code>Pending...</code>, then <code>Loaded</code> or <code>Error</code>.</li>
+                            <li><strong>Device:</strong> Shows <code>Pending...</code>, then <code>GPU</code> or <code>CPU</code>, indicating the hardware used for inference.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Generation Settings:</strong>
+                        <ul>
+                            <li><strong>Creativity (Temperature):</strong> A slider (0.1 to 1.5) that controls the randomness of the model's predictions. Lower values (e.g., 0.5) produce more predictable text, while higher values (e.g., 1.0) produce more surprising or "creative" text.</li>
+                            <li><strong>Max Words to Generate:</strong> A slider (50 to 500) that controls the maximum length of the bot's response.</li>
+                        </ul>
+                    </li>
+                    <li><strong>About Link:</strong> A link to the <code>about.html</code> page, which details the model architecture.</li>
+                </ul>
+            </section>
+
+            <section id="quick-start" class="mb-12">
+                <h2 class="!text-3xl border-b pb-2">3. Quick Start (How to Run)</h2>
+                <p>Follow these steps to run the application on your local machine. The provided <code>start_tunnel.ps1</code> script automates this process on Windows.</p>
+
+                <h3 class="!text-2xl mt-8">Prerequisites</h3>
+                <ul>
+                    <li><strong>Python 3.8+</strong> and <code>pip</code> installed and added to your system's PATH.</li>
+                    <li>An internet connection (to download models from Kaggle Hub and install dependencies).</li>
+                </ul>
+
+                <h3 class="!text-2xl mt-8">Step-by-Step Instructions</h3>
+                <ol>
+                    <li class="!mb-4">
+                        <strong>Get the Code:</strong>
+                        <p>Download and unzip the project folder or clone it using Git:</p>
+                        <pre><code>git clone &lt;your-repo-url&gt;
+cd StoGen</code></pre>
+                    </li>
+                    <li class="!mb-4">
+                        <strong>Create a Virtual Environment:</strong>
+                        <p>It's highly recommended to create a virtual environment to manage dependencies.</p>
+                        <pre><code>python -m venv .venv</code></pre>
+                    </li>
+                    <li class="!mb-4">
+                        <strong>Activate the Environment:</strong>
+                        <p>On Windows (PowerShell):</p>
+                        <pre><code>.\.venv\Scripts\Activate.ps1</code></pre>
+                        <p>On macOS/Linux:</p>
+                        <pre><code>source .venv/bin/activate</code></pre>
+                    </li>
+                    <li class="!mb-4">
+                        <strong>Install Dependencies:</strong>
+                        <p>Install all required Python packages from the <code>requirements.txt</code> file.</p>
+                        <pre><code>pip install -r requirements.txt</code></pre>
+                        <p>This will install <code>tensorflow</code>, <code>keras</code>, <code>kagglehub</code>, and <code>flask</code>.</p>
+                    </li>
+                    <li class="!mb-4">
+                        <strong>Run the Application:</strong>
+                        <p>Start the Flask server.</p>
+                        <pre><code>python main.py</code></pre>
+                        <p>The server will start, and the console will show the models being downloaded from Kaggle Hub and loaded into memory.</p>
+                    </li>
+                    <li class="!mb-4">
+                        <strong>Access the App:</strong>
+                        <p>Once the server is running (it will say "Running on http://0.0.0.0:5000/"), open your web browser and go to:</p>
+                        <pre><code>http://localhost:5000</code></pre>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="project-structure" class="mb-12">
+                <h2 class="!text-3xl border-b pb-2">4. Project Structure</h2>
+                <pre><code>StoGen/
+├── .venv/                   # Virtual environment (ignored)
+├── static/                  # Frontend assets
+│   ├── css/
+│   │   └── style.css        # Main stylesheet
+│   └── js/
+│       └── script.js        # Main JavaScript file
+├── templates/               # Flask HTML templates
+│   ├── about.html           # "About" page
+│   └── index.html           # Main chat interface
+├── utils/                   # Backend Python modules
+│   ├── generator.py         # Text generation logic
+│   └── model_loader.py      # Model loading singleton
+├── config.py                # Configuration variables
+├── main.py                  # Main Flask server file
+├── requirements.txt         # Python dependencies
+└── start_tunnel.ps1       # Windows setup & launch script
+</code></pre>
+            </section>
+
+            <section id="backend" class="mb-12">
+                <h2 class="!text-3xl border-b pb-2">5. Core Backend: Flask & ML (Detailed)</h2>
+                <p>The backend is responsible for serving the web pages, loading the ML models, and handling the real-time text generation.</p>
+
+                <h3 id="main-py" class="!text-2xl mt-8">5.1. <code>main.py</code>: The Web Server</h3>
+                <p>This is the entry point of the application, built with Flask. It defines all API endpoints (routes).</p>
+                <ul>
+                    <li><strong><code>@app.route('/')</code></strong>: Serves the main chat page, <code>index.html</code>.</li>
+                    <li><strong><code>@app.route('/about')</code></strong>: Serves the <code>about.html</code> page.</li>
+                    <li><strong><code>@app.route('/model_info')</code></strong>: An API endpoint that returns a JSON object with the model architecture summaries (loaded by <code>model_loader.py</code>). This is fetched by <code>about.html</code>.</li>
+                    <li><strong><code>@app.route('/generate', methods=['POST'])</code></strong>: The core generation endpoint.
+                        <ol>
+                            <li>It receives a JSON payload with <code>prompt</code>, <code>num_words</code>, and <code>temperature</code>.</li>
+                            <li>It gets the loaded model and tokenizer from the <code>model_loader_instance</code>.</li>
+                            <li>It calls <code>generate_text_stream()</code> from <code>generator.py</code>.</li>
+                            <li>It returns the output as a <code>Response</code> with <code>stream_with_context</code>, which streams the text word-by-word back to the client.</li>
+                        </ol>
+                    </li>
+                    <li><strong><code>@app.route('/status', methods=['GET'])</code></strong>: An API endpoint that returns the status of the model, tokenizer, and device from the <code>model_loader_instance</code>. This is fetched by <code>script.js</code> on page load.</li>
+                    <li><strong><code>@app.route('/get_starter', methods=['GET'])</code></strong>: An API endpoint that simply picks a random string from the <code>story_starters</code> list and returns it as JSON.</li>
+                </ul>
+
+                <h3 id="model-loader-py" class="!text-2xl mt-8">5.2. <code>model_loader.py</code>: The Model Singleton</h3>
+                <p>This clever module ensures the large ML models are loaded only **once** when the server starts, not on every request.</p>
+                <ul>
+                    <li><strong>Singleton Pattern:</strong> It uses the <code>__new__</code> method to create a single instance of the <code>ModelLoader</code> class. The first time <code>model_loader_instance</code> is imported, it initializes. Every subsequent import gets the *same* instance.</li>
+                    <li><strong><code>_load_artifacts()</code></strong>: This is the main loading function.
+                        <ol>
+                            <li>Detects if a <code>GPU</code> is available via <code>tf.config.experimental.list_physical_devices('GPU')</code>.</li>
+                            <li>Uses <code>kagglehub.model_download()</code> to fetch the model handles specified in <code>config.py</code>. This automatically downloads and caches the model files.</li>
+                            <li>Loads the <code>tokenizer.pkl</code> file using <code>pickle</code>.</li>
+                            <li>Calls <code>_load_model_from_json_and_weights()</code> to load the generator model's architecture (from <code>.json</code>) and then its weights (from <code>.weights.h5</code>).</li>
+                            <li>It also loads the embedding model's architecture (for the 'About' page) and stores all model summaries as strings.</li>
+                        </ol>
+                    </li>
+                    <li><strong>Public Methods:</strong>
+                        <ul>
+                            <li><code>get_model_and_tokenizer()</code>: Returns the loaded model and tokenizer objects to <code>main.py</code>.</li>
+                            <li><code>get_status()</code>: Returns the status dictionary (e.g., <code>{"model": "Loaded", ...}</code>).</li>
+                            <li><code>get_model_summaries()</code>: Returns the architecture summaries for the 'About' page.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3 id="generator-py" class="!text-2xl mt-8">5.3. <code>generator.py</code>: The Text Generation Engine</h3>
+                <p>This file contains the core logic for predicting text word-by-word.</p>
+                <ul>
+                    <li><strong><code>generate_text_stream(...)</code></strong>: This is a <a href="https://realpython.com/introduction-to-python-generators/">Python generator function</a> (it uses <code>yield</code>).
+                        <ol>
+                            <li>It converts the <code>seed_text</code> (prompt) into a sequence of numbers (tokens) using the <code>tokenizer</code>.</li>
+                            <li>It loops <code>num_words_to_gen</code> times. In each loop:</li>
+                            <li>It pads the current token sequence to match the model's required input length (<code>SEQ_LENGTH = 40</code>) using <code>pad_sequences</code>.</li>
+                            <li>It feeds this padded sequence to <code>model.predict()</code>.</li>
+                            <li>The model outputs a probability distribution (logits) for every word in the vocabulary.</li>
+                            <li>This distribution is passed to <code>_sample()</code> to pick the *next* word.</li>
+                            <li>The chosen word (an index) is converted back to a string (e.g., "house").</li>
+                            <li>It <code>yield</code>s this word (with a preceding space for formatting), sending it immediately to the client.</li>
+                            <li>The new word's token is appended to the token list, and the list is trimmed to maintain the sequence length for the next prediction.</li>
+                        </ol>
+                    </li>
+                    <li><strong><code>_sample(preds, temperature)</code></strong>: This crucial function controls creativity.
+                        <ol>
+                            <li>It takes the raw model predictions (<code>preds</code>).</li>
+                            <li>It applies a logarithmic and temperature-scaling formula: Maintains the original <code>SEQ_LENGTH</code> for compatibility with the pre-trained model.</li>
+                            <li>This re-weights the probabilities. A low temperature makes high-probability words *even more* likely, leading to safe, predictable text. A high temperature flattens the distribution, giving "weirder" or less common words a higher chance of being picked.</li>
+                            <li>It uses <code>np.random.multinomial()</code> to randomly pick a word based on these new, scaled probabilities.</li>
+                        </ol>
+                    </li>
+                </ul>
+
+                <h3 id="config-py" class="!text-2xl mt-8">5.4. <code>config.py</code>: The Configuration</h3>
+                <p>A simple file to store global constants, making them easy to change.</p>
+                <ul>
+                    <li><code>EMBEDDING_MODEL_HANDLE</code>: The Kaggle Hub path for the embedding model.</li>
+                    <li><code>GENERATOR_MODEL_HANDLE</code>: The Kaggle Hub path for the main generator model.</li>
+                    <li><code>TOKENIZER_FILENAME</code>, <code>GENERATOR_ARCH_FILENAME</code>, etc.: The specific filenames for the artifacts within the Kaggle Hub models.</li>
+                    <li><code>SEQ_LENGTH</code>: A critical hyperparameter. It defines that the model looks at the previous <strong>40 words</strong> to predict the next one.</li>
+                </ul>
+            </section>
+
+            <section id="frontend" class="mb-12">
+                <h2 class="!text-3xl border-b pb-2">6. Core Frontend: HTML & JS (Detailed)</h2>
+                <p>The frontend is built with vanilla HTML, CSS, and JavaScript, demonstrating a modern web interface without a heavy framework.</p>
+
+                <h3 id="index-html" class="!text-2xl mt-8">6.1. <code>index.html</code>: The Main UI</h3>
+                <p>This file defines the HTML structure (the DOM) for the main application page. It links to <code>style.css</code> and <code>script.js</code>. Its layout is defined by the <code>div</code> elements for <code>main-container</code>, <code>chat-window</code>, and <code>status-dashboard</code>. All interactive elements (buttons, inputs, sliders) have unique <code>id</code> attributes so <code>script.js</code> can control them.</p>
+
+                <h3 id="script-js" class="!text-2xl mt-8">6.2. <code>script.js</code>: The Client-Side Logic</h3>
+                <p>This is the brain of the frontend, handling all user interactions and communication with the backend.</p>
+                <ul>
+                    <li><strong>DOM Content Loaded:</strong> All code is wrapped in a <code>DOMContentLoaded</code> listener to ensure the HTML is fully loaded before the script runs.</li>
+                    <li><strong>Element Selection:</strong> It starts by getting references to all important HTML elements (the form, input, buttons, sliders, etc.).</li>
+                    <li><strong>Slider Listeners:</strong> It attaches <code>input</code> event listeners to the sliders to update the <code><span></code> tags with the current <code>temperature-value</code> and <code>words-value</code>.</li>
+                    <li><strong><code>fetchStatus()</code></strong>: An <code>async</code> function that runs on page load. It calls the <code>/status</code> endpoint, gets the JSON response, and calls <code>updateStatusIndicator()</code> to change the dashboard's text and color (e.g., from "Pending..." to "Loaded" with a green background).</li>
+                    <li><strong>Random Starter Button:</strong> An <code>async</code> <code>click</code> listener that calls the <code>/get_starter</code> endpoint and sets the <code>messageInput.value</code> to the returned starter text.</li>
+                    <li><strong>Form Submit Listener:</strong> The most important part.
+                        <ol>
+                            <li>It prevents the default form submission (which would reload the page).</li>
+                            <li>It gets the <code>prompt</code>, <code>temperature</code>, and <code>num_words</code> from the UI.</li>
+                            <li>It calls <code>addMessage()</code> to immediately display the user's prompt in the chat.</li>
+                            <li>It calls <code>createBotMessage()</code>, which creates the bot's message bubble (with the prompt in a faint color) and a blinking cursor <code><span></code>.</li>
+                            <li>It uses the <code>fetch()</code> API to make a <code>POST</code> request to <code>/generate</code> with the JSON payload.</li>
+                            <li><strong>The Streaming Logic:</strong> This is the key. Instead of waiting for the full response, it gets the <code>response.body.getReader()</code>.
+                                <ul>
+                                    <li>It uses a <code>while (true)</code> loop to read chunks of data from the stream.</li>
+                                    <li>A <code>TextDecoder</code> converts the binary chunks (<code>value</code>) into a text string.</li>
+                                    <li>This text string (which is one or more words) is appended directly to the s<code>generatedTextElement.textContent</code>.</li>
+                                    <li>This loop continues until the stream is <code>done</code>, at which point it breaks.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Finally Block:</strong> It removes the blinking cursor and re-enables the input form, even if an error occurred.</li>
+                        </ol>
+                    </li>
+                </ul>
+
+                <h3 id="about-html" class="!text-2xl mt-8">6.3. <code>about.html</code>: The Project Deep-Dive</h3>
+                <p>This is a static HTML page with one piece of dynamic content. It explains the project's background, including the two-stage training process (Stage 1: Embedding Model, Stage 2: Text Generation Model).</p>
+                <ul>
+                    <li><strong>Dynamic Content:</strong> It contains a small <code>&lt;script&gt;</code> tag that runs on page load.</li>
+                    <li>This script fetches from the Etag.</li>
+                    <li>It then populates the <code>&lt;pre&gt;</code> tags (<code>#embedding-arch</code> and <code>#generator-arch</code>) with the model summary text returned from the server. This allows the README to show the *actual* model architectures being used by the backend.</li>
+                </ul>
+
+                <h3 id="style-css" class="!text-2xl mt-8">6.4. <code>style.css</code>: The Theming</h3>
+                <p>This file handles all the visual styling. It uses modern CSS practices.</p>
+                <ul>
+                    <li><strong>CSS Variables (<code>:root</code>):</strong> Defines a color palette for the dark mode theme (e.g., <code>--bg-dark</code>, <code>--surface-1</code>, <code>--primary</code>). This makes it easy to change the site's entire look from one place.</li>
+                    <li><strong>Selectors:</strong> Uses a combination of element, class (e.g., <code>.message-bubble</code>, Next-generation.</li>
+                    <li><strong>Flexbox:</strong> Used extensively to create the main page layout (<code>.main-container</code>) and align items within components (like the input form).</li>
+                    <li><strong>Blinking Cursor:</strong> A simple <code>@keyframes blink</code> animation is defined to make the bot's cursor pulse.</li>
+                </ul>
+
+            </section>
+
+        </article>
+    </div>
+
+</body>
+</html>
+
